@@ -1,0 +1,135 @@
+{
+  "appName": "GoJiRa",
+  "packageName": "cloud.getmach.gojira",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "widgetCount": 0,
+  "widget": {
+    "enabled": false
+  },
+  "alwaysOn": {
+    "enabled": true,
+    "keepScreenOn": true
+  },
+  "icon": {
+    "url": "https://apps.getmach.cloud/api/icons/image?id=b4106d71-c94a-4fe8-9587-dff57597c2d7",
+    "backgroundColor": "#fbf1ef",
+    "foregroundColor": "#8f4a43",
+    "label": "GoJiRa"
+  },
+  "alternateIcons": [
+    {
+      "id": "gojira_crimson",
+      "label": "Crimson Flame",
+      "iconLabel": "GoJiRa",
+      "url": "https://apps.getmach.cloud/api/icons/image?id=2dfba1d5-552a-4f48-ac97-44691ffb96a4",
+      "backgroundColor": "#7D0213",
+      "foregroundColor": "#FFFFFF"
+    },
+    {
+      "id": "gojira_blush",
+      "label": "Warm Blush",
+      "iconLabel": "GoJiRa",
+      "url": "https://apps.getmach.cloud/api/icons/image?id=c4d5883e-d10d-489b-aad8-e29e858dd39a",
+      "backgroundColor": "#FDAAAD",
+      "foregroundColor": "#201a19"
+    },
+    {
+      "id": "gojira_twilight",
+      "label": "Twilight Violet",
+      "iconLabel": "GoJiRa",
+      "url": "https://apps.getmach.cloud/api/icons/image?id=e76ac86f-186c-4673-900a-483be0488314",
+      "backgroundColor": "#8F65F8",
+      "foregroundColor": "#FFFFFF"
+    }
+  ],
+  "theme": {
+    "accentColor": "#8f4a43",
+    "splashBackgroundColor": "#fbf1ef",
+    "lightBackgroundColor": "#fbf1ef",
+    "darkBackgroundColor": "#fbf1ef",
+    "lightNavBarColor": "#fffaf9",
+    "darkNavBarColor": "#fffaf9",
+    "dynamicMetaThemeColor": true
+  },
+  "splash": {
+    "enabled": true,
+    "url": "https://apps.getmach.cloud/api/icons/image?id=b4106d71-c94a-4fe8-9587-dff57597c2d7",
+    "title": "GoJiRa",
+    "subtitle": "Messages, effortlessly",
+    "durationMs": 900
+  },
+  "notify": {
+    "enabled": true,
+    "accountId": "75a80e655f62ceb9c9b94eba9dc3ae89",
+    "projectSlug": "gojira",
+    "serverUrl": "https://notify.getmach.cloud",
+    "pollIntervalMs": 12000
+  },
+  "overlay": {
+    "enabled": true,
+    "persistAcrossReload": true,
+    "defaultMode": "island",
+    "defaultAccentColor": "#8f4a43"
+  },
+  "serviceWorker": {
+    "enabled": true,
+    "autoRegister": true
+  },
+  "behavior": {
+    "stayAwake": true,
+    "alwaysOn": true,
+    "virtualOrigin": true,
+    "hardwareBack": true,
+    "haptics": true,
+    "externalLinksInBrowser": true,
+    "allowZoom": false,
+    "orientation": "portrait",
+    "defaultOrientation": "portrait",
+    "fullscreen": false,
+    "drawUnderStatusBar": true,
+    "promptPermissionsOnLaunch": false,
+    "declaredPermissions": [
+      {
+        "id": "notifications",
+        "title": "Notifications",
+        "reason": "Receive instant message alerts and persistent background push notifications.",
+        "required": true,
+        "permission": "POST_NOTIFICATIONS"
+      },
+      {
+        "id": "overlay",
+        "title": "Display over other apps",
+        "reason": "Show interactive Dynamic Island message replies over other apps.",
+        "required": false,
+        "permission": "SYSTEM_ALERT_WINDOW"
+      },
+      {
+        "id": "contacts",
+        "title": "Contacts",
+        "reason": "Find friends from your address book who already use GoJiRa.",
+        "required": false,
+        "permission": "READ_CONTACTS"
+      }
+    ]
+  },
+  "bridges": {
+    "enabled": [
+      "storage",
+      "notifications",
+      "notify",
+      "overlay",
+      "background",
+      "contacts",
+      "biometrics",
+      "system",
+      "env",
+      "display",
+      "device",
+      "share",
+      "levity"
+    ],
+    "permissionsPromptOnDemand": true,
+    "permissionsPromptMode": "on_demand"
+  }
+}

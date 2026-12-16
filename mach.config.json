@@ -1,0 +1,5 @@
+{
+  "framework": "react",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}

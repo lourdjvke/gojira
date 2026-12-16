@@ -1,0 +1,590 @@
+@import "tailwindcss";
+
+:root {
+  /* Material You Warm Rose / Peach Dynamic Palette (Exact 1:1 from Reference) */
+  --bg-surface-outer: #fbf1ef;
+  --bg-surface-container: #fffaf9;
+  --bg-surface-card: #f6ebe9;
+  --bg-surface-pill: #f5e9e7;
+  --bg-fab-primary: #fadad6;
+  --bg-fab-secondary: #f2e5e3;
+  --bg-mic-pill: #f8e5b2;
+  --bg-badge-rust: #8f4a43;
+  --text-primary: #201a19;
+  --text-secondary: #534341;
+  --text-muted: #786664;
+  --accent-rust: #8f4a43;
+  --accent-mtn-green: #2c7a47;
+
+  /* APK Draw-Under Status Bar Safe Spacing */
+  --mach-status-bar-height: 0px;
+  --safe-top: max(var(--mach-status-bar-height, 0px), env(safe-area-inset-top, 0px), 10px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+
+  /* Liquid Spring Physics Curves */
+  --spring-liquid: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --spring-snappy: cubic-bezier(0.18, 0.98, 0.32, 1);
+  --spring-morph: cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ece0de;
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overscroll-behavior: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.font-outfit {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Mobile App Shell (Full bleed on mobile/APK, framed on wide desktop, responsive cleanly) */
+#app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 480px;
+  background-color: var(--bg-surface-outer);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 65px -15px rgba(55, 25, 22, 0.22);
+}
+
+@media (min-width: 520px) {
+  #app-shell {
+    height: 94dvh;
+    border-radius: 36px;
+    border: 6px solid #2b2221;
+  }
+}
+
+.pt-draw-under {
+  padding-top: calc(var(--safe-top) + 6px);
+}
+
+.pb-draw-under {
+  padding-bottom: calc(var(--safe-bottom) + 6px);
+}
+
+/* View Stack & Liquid Page Transitions */
+.view-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface-outer);
+  will-change: transform, opacity;
+  transition:
+    transform 0.44s var(--spring-liquid),
+    opacity 0.32s ease;
+}
+
+.view-inbox {
+  z-index: 10;
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.view-inbox.pushed-back {
+  transform: translate3d(-18%, 0, 0) scale(0.95);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.view-chat {
+  z-index: 20;
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: -16px 0 40px rgba(32, 26, 25, 0.12);
+}
+
+.view-chat.active {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.view-compose {
+  z-index: 30;
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.view-compose.active {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.view-profile {
+  z-index: 35;
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.view-profile.active {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Liquid List Card Container */
+.inbox-sheet {
+  flex: 1;
+  background-color: var(--bg-surface-container);
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 8px 140px 8px;
+  scroll-behavior: smooth;
+  box-shadow: 0 -2px 14px rgba(143, 74, 67, 0.03);
+}
+
+.inbox-sheet::-webkit-scrollbar,
+.chat-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  background: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thread Row Liquid Ripple & Press Physics */
+.thread-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition:
+    transform 0.34s var(--spring-snappy),
+    background-color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+.thread-row:active {
+  transform: scale(0.972);
+  background-color: var(--bg-surface-card);
+}
+
+.thread-row.selected-row {
+  background-color: #f8dfdc;
+  transform: scale(0.985);
+}
+
+@keyframes liquidRowEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-row-in {
+  animation: liquidRowEnter 0.45s var(--spring-liquid) both;
+}
+
+/* Floating Action Buttons */
+.fab-stack {
+  position: absolute;
+  right: 18px;
+  bottom: calc(20px + var(--safe-bottom));
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  transition: transform 0.4s var(--spring-liquid), opacity 0.25s ease;
+}
+
+.fab-stack.collapsed .fab-chat-label {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+}
+
+.fab-gemini {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: var(--bg-fab-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(45, 25, 22, 0.14);
+  cursor: pointer;
+  transition: transform 0.32s var(--spring-morph), background-color 0.2s ease;
+}
+
+.fab-gemini:active {
+  transform: scale(0.88) rotate(-8deg);
+}
+
+.fab-start-chat {
+  height: 58px;
+  padding: 0 20px;
+  border-radius: 18px;
+  background-color: var(--bg-fab-primary);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(85, 38, 33, 0.18);
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--spring-morph),
+    padding 0.35s var(--spring-liquid),
+    background-color 0.2s ease;
+}
+
+.fab-start-chat:active {
+  transform: scale(0.92);
+}
+
+.fab-chat-label {
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 120px;
+  margin-left: 10px;
+  transition: max-width 0.36s var(--spring-liquid), opacity 0.25s ease, margin 0.36s var(--spring-liquid);
+}
+
+@keyframes spinLiquid {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinLiquid 0.65s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Message Bubble & Long-Press Liquid Elevation */
+.msg-bubble {
+  position: relative;
+  max-width: 78%;
+  padding: 13px 16px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.42;
+  word-break: break-word;
+  cursor: pointer;
+  transition:
+    transform 0.32s var(--spring-morph),
+    box-shadow 0.32s ease,
+    background-color 0.2s ease;
+  transform-origin: center left;
+}
+
+.msg-bubble.incoming {
+  background-color: var(--bg-surface-card);
+  color: var(--text-primary);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble.outgoing {
+  background-color: #fadad6;
+  color: #2c1513;
+  border-bottom-right-radius: 6px;
+  align-self: flex-end;
+  transform-origin: center right;
+}
+
+.msg-bubble.pressing {
+  transform: scale(0.955);
+  background-color: #efe0de;
+}
+
+.msg-bubble.outgoing.pressing {
+  background-color: #f3c8c2;
+}
+
+@keyframes bubblePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-bubble-in {
+  animation: bubblePopIn 0.42s var(--spring-morph) both;
+}
+
+/* Fullscreen Blur & Spotlight Long-Press Overlay */
+.longpress-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(65, 55, 53, 0.36);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.longpress-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spotlight-bubble {
+  pointer-events: auto;
+  box-shadow: 0 18px 42px rgba(25, 16, 15, 0.24);
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.38s var(--spring-morph), opacity 0.24s ease;
+}
+
+.longpress-overlay.active .spotlight-bubble {
+  transform: scale(1.015);
+  opacity: 1;
+}
+
+.context-menu-card {
+  pointer-events: auto;
+  margin-top: 8px;
+  width: 245px;
+  background-color: #fcf3f1;
+  border-radius: 24px;
+  padding: 8px 0;
+  box-shadow: 0 20px 48px rgba(25, 16, 15, 0.26);
+  transform-origin: top left;
+  transform: scale(0.78) translateY(-12px);
+  opacity: 0;
+  transition:
+    transform 0.42s var(--spring-morph),
+    opacity 0.24s ease;
+}
+
+.context-menu-card.align-right {
+  align-self: flex-end;
+  transform-origin: top right;
+}
+
+.longpress-overlay.active .context-menu-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.context-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 20px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.2s var(--spring-snappy);
+}
+
+.context-item:active {
+  background-color: #efe1df;
+  transform: scale(0.97);
+}
+
+/* Bottom Sheet Modal */
+.bottom-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(32, 26, 25, 0.35);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bottom-sheet-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-sheet-panel {
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background-color: #fcf3f1;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding: 14px 22px calc(24px + var(--safe-bottom)) 22px;
+  box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.42s var(--spring-liquid);
+}
+
+.bottom-sheet-backdrop.active .bottom-sheet-panel {
+  transform: translateY(0);
+}
+
+/* Toast Snackbar */
+.snackbar-pill {
+  position: absolute;
+  bottom: calc(92px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(24px) scale(0.9);
+  background-color: #352c2b;
+  color: #fcf3f1;
+  padding: 11px 18px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 32px);
+  transition: transform 0.38s var(--spring-morph), opacity 0.25s ease;
+}
+
+.snackbar-pill.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.sms-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.2px;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Web Dynamic Island (lg-island-live-activities SVG Goo + Spring Animations) */
+.di-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  font: 500 14px/1.2 'Inter', -apple-system, system-ui, sans-serif;
+}
+
+.di-goo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--safe-top);
+  height: 360px;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  z-index: 19;
+}
+
+.di-goo.off {
+  opacity: 0;
+}
+
+.di-goo i {
+  position: absolute;
+  background: #141110;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+}
+
+.di-bg {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  background: #141110;
+}
+
+.di-isl {
+  position: absolute;
+  left: 50%;
+  top: calc(8px + var(--safe-top));
+  transform: translateX(-50%);
+  overflow: hidden;
+  color: #fffaf9;
+  z-index: 20;
+  pointer-events: auto;
+  box-shadow: 0 18px 42px rgba(20, 12, 11, 0.38);
+}
+
+.di-stage .v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.di-stage .v.in {
+  animation: di-vin 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+}
+
+.di-stage .v.out {
+  opacity: 0;
+  filter: blur(8px);
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+@keyframes di-vin {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateX(-50%) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: translateX(-50%);
+  }
+}
