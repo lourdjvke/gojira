@@ -1,0 +1,20 @@
+{
+  "jobId": "mach_1797426370839_2a67e2",
+  "slug": "gojira",
+  "appName": "GoJiRa",
+  "packageName": "cloud.getmach.gojira",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "branch": "main",
+  "repo": "lourdjvke/gojira",
+  "repoFolder": "mach-builds/v1.0.0-1-2a67e2",
+  "apkUrl": "https://apps.getmach.cloud/api/jobs/mach_1797426370839_2a67e2/download?type=apk",
+  "zipUrl": "https://apps.getmach.cloud/api/jobs/mach_1797426370839_2a67e2/download?type=zip",
+  "installUrl": "https://apps.getmach.cloud/i/mach_1797426370839_2a67e2",
+  "qrCodeUrl": "https://apps.getmach.cloud/api/jobs/mach_1797426370839_2a67e2/qr",
+  "apkSize": 3038347,
+  "zipSize": 15722996,
+  "createdAt": "2026-12-16T13:06:10.839Z",
+  "updatedAt": "2026-12-16T13:07:08.403Z",
+  "archivedAt": "2026-12-16T13:07:10.292Z"
+}
